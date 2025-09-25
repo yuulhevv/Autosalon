@@ -1,0 +1,693 @@
+:root{
+    --main-color: #BE1619;
+    --main-color-hover: #790d0f;
+    --text-color: #141414;
+    --background-color:white;
+
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
+body {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0px;
+    color: black;
+    line-height: 150%;
+    margin: 0;
+    padding: 0;
+}
+
+hr{
+    max-width: 1200px;
+    display:block; 
+    height: 1px; 
+    border:0; 
+    border-top: 1px solid #ccc; 
+    padding: 0;
+}
+
+a{
+    text-decoration: none;
+}
+
+h1{
+    font-size: 3rem;
+    font-weight: 400;
+}
+
+h2{
+    font-size: 2rem;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+h3{
+    font-weight:bolder;
+}
+
+main{
+    margin-top: 120px;
+    margin-bottom: 120px;
+}
+
+/* Контейнер для всього сайту */
+.container {
+    padding: 0 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Стилі для header */
+header {
+    background: white;
+    color: black;
+    padding: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: fixed; /* додано fixed */
+    top: 0; /* додано, щоб залишався зверху */
+    left: 0; /* додано для точного позиціонування */
+    width: 100%; /* щоб займав всю ширину */
+    z-index: 10;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo img {
+    width: 100px; /* Задайте ширину логотипу */
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    color: black;
+    text-decoration: none;
+    font-weight: normal;
+    transition: var(--main-color) 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--main-color);
+    font-weight: bolder;
+}
+
+/* Кнопка Call to Action */
+.cta-button {
+    padding: 15px 32px;
+    color: #fff;
+    background: var(--main-color);
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background: var(--main-color-hover);
+}
+
+/* Секція Hero */
+.hero {
+    width: 100%;
+    margin-bottom: 200px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+    text-align: center;
+    color: #fff;
+}
+
+.hero__content {
+    margin-top: -35px;
+    position: relative;
+    width: 100%;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero__content .absolute-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1; /* Картинка буде знаходитися за текстом */
+}
+
+.ghost-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Тінь для покращення читабельності тексту */
+}
+
+.huge-card__flex {
+    z-index: 1;
+    color: #fff;
+}
+
+.huge-card__flex h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.huge-card__flex p {
+    font-size: 1.5rem;
+}
+
+/* Стилі для пошукової панелі */
+.search-section {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    transform: translateY(-50%); /* Центруємо форму по вертикалі */
+    z-index: 2;
+    padding-top: 700px;
+}
+
+.search-bar {
+    background: #ffffff;
+    padding: 30px;
+    margin-top: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    display:flexbox;
+}
+
+.search-bar input, .search-bar select {
+    padding: 11px;
+    margin: 10px;
+    width: 45%;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.search-bar button {
+    padding: 12px 30px;
+    color: #fff;
+    background: var(--main-color);
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.search-bar button:hover {
+    background: var(--main-color-hover);
+}
+
+/* Секція останніх новинок */
+.catalog {
+    padding: 60px 0;
+    background-color: var(--background-color);
+}
+
+.catalog .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.item {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.item img {
+    width: 100%;
+    height: 250px;  /* Фіксована висота для всіх картинок */
+    object-fit: cover;  /* Збереження пропорцій без спотворень */
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.item h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.item p {
+    font-size: 1rem;
+    color: #777;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--main-color);
+    margin-top: 10px;
+}
+
+/* Кнопка */
+.button {
+    display: inline-block;
+    background-color:var(--main-color); /* Колір кнопки */
+    color: #fff;
+    padding: 15px 32px;
+    border: none;
+    border-radius: 100px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1rem;
+    margin-top: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.button:hover {
+    background-color:var(--main-color-hover); /* Тіні кнопки при наведенні */
+}
+
+/* Секція "About" */
+.about {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--background-color);
+    margin-top: 40px;
+}
+
+.about .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    
+    align-items: stretch; 
+    gap: 2rem; 
+}
+
+.about-left, .about-right {
+    flex: 1; /* Робить ширину елементів однаковою */
+    max-width: 50%; /* Максимальна ширина кожної частини */
+    height: auto;
+    border-radius: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-left img {
+    width: 100%; /* Картинка адаптується під розмір контейнера */
+    height: 100%;
+    object-fit: cover; /* Масштабування без спотворення */
+    border-radius: 20px;
+}
+
+.about-right{
+    text-align: center;
+    border:  2px solid var(--main-color);
+    padding: 20px;
+}
+
+.features {
+    display: grid;
+    gap: 20px;
+}
+
+.feature {
+    background-color: #f0f0f0;
+    padding: 2px 15px;
+    max-height: 80px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+}
+
+.feature h3{
+    margin: 5px 0px;
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Секція відгуків */
+.testimonials {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--background-color);
+    margin-top: 40px;
+}
+
+.testimonials .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.testimonials blockquote {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #555;
+    margin: 20px 0;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.testimonials footer {
+    font-size: 1rem;
+    color: #777;
+    text-align: right;
+}
+
+/* Стилі для FAQ секції */
+.faq {
+    padding: 60px 20px;
+    background-color: var(--background-color);
+    text-align: center;
+    margin-top: 40px;
+}
+
+.faq .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.faq p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.faq-item {
+    background-color: #fff;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.faq-question {
+    width: 100%;
+    color: var(--text-color);
+    background-color: white;
+    padding: 15px;
+    text-align: left;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-question:hover {
+    /*background-color: var(--main-color-hover);*/
+    box-shadow: inset 2px 2px 10px rgba(0, 0, 0, 0.338);
+}
+
+/* Іконка галочки */
+.faq-question::after {
+    content: '\002B'; /* Символ + */
+    font-size: 1.5rem;
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+}
+
+.faq-item.open .faq-question::after {
+    transform: rotate(45deg); /* Змінює символ на X */
+}
+
+.faq-answer {
+    display: none;
+    padding: 15px;
+    font-size: 1rem;
+    color: #777;
+    background: #f9f9f9;
+    border-radius: 5px;
+    margin-top: 10px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+    max-height: 500px; /* Встановіть максимальний розмір */
+}
+
+
+
+/* Футер */
+/* Стилі для футера */
+footer {
+    color: var(--text-color);
+    padding: 2rem 0;
+    font-size: 0.9rem;
+    text-align: left;
+    background-color: var(--background-color);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-logo img {
+    width: 200px;
+    height: auto;
+}
+
+.footer-links, .footer-contact,.footer-socials {
+    max-width: 250px;
+}
+
+.footer-links h3, .footer-contact h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-links ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin: 0.5rem 0;
+}
+
+.footer-links ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+    color: var(--main-color-hover);
+}
+
+
+.footer-socials ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-socials ul li {
+    margin: 0 10px;
+}
+
+.footer-socials ul li a img {
+    width: 30px;
+    height: 30px;
+}
+
+.footer-rights {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+}
+
+/* Styles for the form section */
+.form-section .container {
+    background: var(--background-color);
+    text-align: center;
+}
+
+.form-section h2 {
+    font-size: 2rem;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.form-section p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--main-color);
+    box-shadow: 0 0 8px rgba(190, 22, 25, 0.3);
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 15px 0;
+    font-size: 1.2rem;
+    background: var(--main-color);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: var(--main-color-hover);
+}
+
+.car-details .container{
+    padding: 20px;
+    justify-content: center;
+}
+
+.car-details img{
+    border-radius: 30px;
+    min-width: 1200px;
+    height: 600px;  /* Фіксована висота для всіх картинок */
+    object-fit:cover;  /* Збереження пропорцій без спотворень */
+}
+
+.car-details p {
+    color: var(--text-color);
+    font-size: 1.25rem;
+    font-weight: 400;
+}
+
+.car-details p strong{
+    color: var(--main-color-hover);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.navigation{
+    margin-top: 50px;
+}
+
+.back-button{
+    border-radius: 10px;
+    border:0.5px solid #ccc;
+    color: var(--text-color);
+    font-weight: 200;
+    padding: 30px;
+    margin-top: 100px;
+}
+
+/* Стилі для адаптивності хедера */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column; /* Розміщує елементи вертикально */
+        text-align: center;
+    }
+
+    nav ul {
+        flex-direction: column; /* Розміщує елементи списку вертикально */
+        gap: 15px;
+    }
+
+    nav ul li a {
+        padding: 10px;
+    }
+
+    .logo img {
+        width: 120px; /* Меньший розмір для мобільних пристроїв */
+    }
+
+    .custom-form {
+        padding: 20px;
+    }
+
+    .custom-form button {
+        font-size: 1rem;
+    }
+
+}
